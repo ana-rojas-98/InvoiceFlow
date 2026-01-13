@@ -23,47 +23,59 @@ InvoiceFlow is a REST API for managing invoices (create, list, update, delete) w
 ## Getting Started
 
 ### Prerequisites
+
 - .NET SDK 8.x
 
 Check:
+
 ```bash
 dotnet --version
-Run the API locally
+```
+
+### Run the API locally
+
 From the repo root:
 
-bash
-Copiar código
+```bash
 dotnet run --project InvoiceFlow.Api/InvoiceFlow.Api.csproj
+```
+
 Open Swagger:
 
-http://localhost:5073/swagger
+- `http://localhost:5073/swagger`
 
-Port may vary. Check the terminal output: Now listening on: http://localhost:XXXX.
+> The port may change. Check the terminal output: `Now listening on: http://localhost:XXXX`.
 
-Database & migrations
-This project uses SQLite. Migrations are applied automatically at startup (except during tests).
+### Database & migrations
+
+This project uses SQLite. Migrations run automatically at startup (except during tests).
 
 Apply migrations manually (optional):
 
-bash
-Copiar código
+```bash
 dotnet tool update --global dotnet-ef --version 8.0.14
 dotnet ef database update --project InvoiceFlow.Api/InvoiceFlow.Api.csproj
-API Endpoints
+```
+
+---
+
+## API Endpoints
+
 Base URL:
 
-/api/invoices
+- `/api/invoices`
 
-Health
-GET /api/invoices/health
+### Health
 
-Create invoice
-POST /api/invoices
+- `GET /api/invoices/health`
+
+### Create invoice
+
+- `POST /api/invoices`
 
 Example body:
 
-json
-Copiar código
+```json
 {
   "invoiceNumber": "INV-2026-0001",
   "clientName": "ACME Corp",
@@ -75,42 +87,56 @@ Copiar código
   "status": "draft",
   "notes": "Demo invoice"
 }
-List invoices (filters + pagination)
-GET /api/invoices?status=draft&q=acme&from=2026-01-01&to=2026-12-31&page=1&pageSize=20
+```
 
-Get by id
-GET /api/invoices/{id}
+### List invoices (filters + pagination)
 
-Update (partial)
-PATCH /api/invoices/{id}
+- `GET /api/invoices?status=draft&q=acme&from=2026-01-01&to=2026-12-31&page=1&pageSize=20`
+
+### Get by id
+
+- `GET /api/invoices/{id}`
+
+### Update (partial)
+
+- `PATCH /api/invoices/{id}`
 
 Example patch:
 
-json
-Copiar código
+```json
 {
   "status": "sent",
   "tax": 200.00
 }
-Delete
-DELETE /api/invoices/{id}
+```
 
-Tests
-Integration tests run the API in-memory using WebApplicationFactory and a SQLite in-memory database.
+### Delete
+
+- `DELETE /api/invoices/{id}`
+
+---
+
+## Tests
+
+Integration tests run the API in-memory using `WebApplicationFactory` and a SQLite in-memory database.
 
 Run all tests:
 
-bash
-Copiar código
+```bash
 dotnet test
+```
+
 Run only the test project:
 
-bash
-Copiar código
+```bash
 dotnet test InvoiceFlow.Tests/InvoiceFlow.Tests.csproj
-Project Structure
-text
-Copiar código
+```
+
+---
+
+## Project Structure
+
+```text
 InvoiceFlow/
   InvoiceFlow.Api/
     Controllers/
@@ -122,3 +148,8 @@ InvoiceFlow/
     ApiFactory.cs
     InvoicesApiTests.cs
   InvoiceFlow.sln
+```
+
+---
+
+
